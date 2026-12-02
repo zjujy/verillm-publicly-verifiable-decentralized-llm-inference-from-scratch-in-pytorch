@@ -15,8 +15,10 @@ def build_char_vocab(corpus):
         'itos': {i: c for i, c in enumerate(sorted_corpus)}
     }
 
-# Step 2 - encode_string (not yet solved)
-# TODO: implement
+# Step 2 - encode_string
+def encode_string(text, vocab):
+    # TODO: convert text into a list of integer token ids using vocab['stoi'].
+    return [vocab['stoi'][c] for c in text]
 
 # Step 3 - decode_ids (not yet solved)
 # TODO: implement
