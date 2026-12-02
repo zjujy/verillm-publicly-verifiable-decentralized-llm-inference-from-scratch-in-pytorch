@@ -20,8 +20,10 @@ def encode_string(text, vocab):
     # TODO: convert text into a list of integer token ids using vocab['stoi'].
     return [vocab['stoi'][c] for c in text]
 
-# Step 3 - decode_ids (not yet solved)
-# TODO: implement
+# Step 3 - decode_ids
+def decode_ids(ids, vocab):
+    # TODO: decode a sequence of token ids back into the original string using vocab['itos'].
+    return ''.join(vocab['itos'][i] for i in ids)
 
 # Step 4 - embed_tokens (not yet solved)
 # TODO: implement
