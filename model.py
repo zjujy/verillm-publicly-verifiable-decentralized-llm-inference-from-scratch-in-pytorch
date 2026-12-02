@@ -61,8 +61,11 @@ def linear_projection(x, weight, bias=None):
         y = y + bias
     return y
 
-# Step 7 - compute_attention_scores (not yet solved)
-# TODO: implement
+# Step 7 - compute_attention_scores
+def compute_attention_scores(queries, keys):
+    # TODO: return the (Tq, Tk) matrix of raw dot-product scores between queries and keys.
+    pass
+    return queries @ np.transpose(keys)
 
 # Step 8 - scale_attention_scores (not yet solved)
 # TODO: implement
