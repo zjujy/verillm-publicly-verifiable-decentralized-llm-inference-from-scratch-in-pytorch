@@ -67,8 +67,10 @@ def compute_attention_scores(queries, keys):
     pass
     return queries @ np.transpose(keys)
 
-# Step 8 - scale_attention_scores (not yet solved)
-# TODO: implement
+# Step 8 - scale_attention_scores
+def scale_attention_scores(scores, d_head):
+    # TODO: scale raw attention scores by 1/sqrt(d_head) for numerical stability.
+    return scores / np.sqrt(d_head)
 
 # Step 9 - apply_causal_mask (not yet solved)
 # TODO: implement
