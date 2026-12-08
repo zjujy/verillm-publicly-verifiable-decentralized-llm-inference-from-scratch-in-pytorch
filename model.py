@@ -105,8 +105,18 @@ def project_qkv(x, attn_params):
         for p in 'qkv'
     )
 
-# Step 13 - append_kv_cache (not yet solved)
-# TODO: implement
+# Step 13 - append_kv_cache
+def append_kv_cache(kv_cache, new_k, new_v):
+    # TODO: extend the per-layer KV cache by appending new_k and new_v along the time axis.
+    if cache["k"] is None:
+        return {"k": new_k, "v": new_v}
+    k = kv_cache["k"]
+    v = kv_cache["v"]
+
+    return {
+        "k": np.concatenate([k, new_k], axis=0),
+        "v": np.concatenate([v, new_v], axis=0)
+    }
 
 # Step 14 - scaled_dot_product_attention_with_cache (not yet solved)
 # TODO: implement
