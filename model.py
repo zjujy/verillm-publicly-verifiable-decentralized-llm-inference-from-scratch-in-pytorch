@@ -108,7 +108,7 @@ def project_qkv(x, attn_params):
 # Step 13 - append_kv_cache
 def append_kv_cache(kv_cache, new_k, new_v):
     # TODO: extend the per-layer KV cache by appending new_k and new_v along the time axis.
-    if cache["k"] is None:
+    if kv_cache["k"] is None:
         return {"k": new_k, "v": new_v}
     k = kv_cache["k"]
     v = kv_cache["v"]
