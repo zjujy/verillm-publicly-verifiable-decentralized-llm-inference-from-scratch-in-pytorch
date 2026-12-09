@@ -124,8 +124,8 @@ import numpy as np
 def scaled_dot_product_attention_with_cache(queries, kv_cache, query_offset=0):
     """Causal scaled dot-product attention of queries against a KV cache."""
     # TODO: combine score, scale, mask, softmax, and weighted value sum primitives.
-    scores = compute_attention_scores(q, kv["k"])
-    scores = scale_attention_scores(scores, q.shape[-1])
+    scores = compute_attention_scores(queries, kv["k"])
+    scores = scale_attention_scores(scores, queries.shape[-1])
     masked = apply_causal_mask(scores, query_offset)
     weights = softmax_attention_weights(masked)
     return weighted_value_sum(weights, kv["v"])
