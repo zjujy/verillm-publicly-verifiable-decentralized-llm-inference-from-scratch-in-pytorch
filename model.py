@@ -101,7 +101,7 @@ import numpy as np
 def project_qkv(x, attn_params):
     # TODO: project x into query, key, value tensors using attn_params
     return tuple(
-        linear_projection(x, attn_params[f"W{p}"], attn_params[f"b{p}"])
+        linear_projection(x, attn_params[f"W{p}"], attn_params.get(f"b{p}"))
         for p in 'qkv'
     )
 
@@ -135,8 +135,19 @@ def apply_output_projection(context, attn_params):
     # TODO: project the attention context back to model dimension using attn_params['Wo'] and attn_params['bo'].
     return linear_projection(context, attn_params["Wo"], attn_params.get("bo"))
 
-# Step 16 - single_head_causal_self_attention (not yet solved)
-# TODO: implement
+# Step 16 - single_head_causal_self_attention
+import numpy as np
+
+def single_head_causal_self_attention(x, attn_params, kv_cache, query_offset=0):
+    """Single-head causal self-attention with KV-cache update.
+
+    Returns (out, kv_cache) where out has shape (T, d_model).
+    """
+    # TODO: project to q,k,v; update kv_cache; run causal attention; output projection.
+    q, k, v = project_qkv(x, attn_params)
+    kv_cache = append_kv_cache(kv_cache, k, v)
+    context = scaled_dot_product_attention_with_cache(q, append_kv_cache)
+    return apply_output_projection(context, attn_params), kv_cache
 
 # Step 17 - ffn_first_layer_gelu (not yet solved)
 # TODO: implement
